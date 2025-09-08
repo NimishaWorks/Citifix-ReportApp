@@ -1,0 +1,221 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CitiFix</title>
+     <style>
+    .loading {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 6px solid rgba(255,255,255,0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-left">
+        <span class="brand-text">CitiFix</span>
+      </div>
+      <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+      <a href="login.html" class="login-btn" aria-label="Sign in">Sign In</a>
+    </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero-section">
+      <div class="overlay">
+        <h1>Raise Your Voice. Shape Your City.</h1>
+        <p>
+          Report civic issues, connect with authorities, and join a community
+          that cares about change.
+        </p>
+        <div class="hero-buttons">
+          <a href="issue.html" class="btn primary">Submit a Report</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Filter -->
+      <section class="filter-section">
+        <h2>Search Issues</h2>
+        <div class="filters">
+          <select id="zoneFilter">
+            <option value="">Select Zone</option>
+            <option value="north">North Zone</option>
+            <option value="south">South Zone</option>
+            <option value="east">East Zone</option>
+            <option value="west">West Zone</option>
+          </select>
+          <select id="problemFilter">
+            <option value="">Select Problem</option>
+            <option value="water">Water Supply</option>
+            <option value="garbage">Waste Management</option>
+            <option value="road">Potholes</option>
+            <option value="light">Street Light</option>
+            <option value="drain">Drainage</option>
+            <option value="noise">Noise Pollution</option>
+          </select>
+          <input
+            type="text"
+            id="searchArea"
+            placeholder="Search by area or street"
+          />
+          <button onclick="applyFilters()">Search</button>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section class="card-section" id="issueContainer">
+        <h2>Latest Reports</h2>
+        <div class="card-container" id="cardContainer">
+          <div class="issue-card" data-zone="north" data-problem="water">
+            <img
+              src="https://images.unsplash.com/photo-1602526432604-0297d294df40?auto=format&fit=crop&w=400&q=60"
+  alt="Water Leakage"
+  loading="lazy"
+  width="400"
+  height="300"
+            />
+            <div class="card-content">
+              <p><strong>Zone:</strong> North</p>
+              <p><strong>Problem:</strong> Water Leakage</p>
+            </div>
+          </div>
+
+          <div class="issue-card" data-zone="west" data-problem="garbage">
+            <img
+              src="https://images.unsplash.com/photo-1579547621706-1a9c79d5ffa7?auto=format&fit=crop&w=800&q=60"
+              alt="Garbage Dump"
+            />
+            <div class="card-content">
+              <p><strong>Zone:</strong> West</p>
+              <p><strong>Problem:</strong> Uncollected Garbage</p>
+            </div>
+          </div>
+
+          <div class="issue-card" data-zone="south" data-problem="road">
+            <img
+              src="https://images.unsplash.com/photo-1597006971352-3664acbb3993?auto=format&fit=crop&w=800&q=60"
+              alt="Broken Road"
+            />
+            <div class="card-content">
+              <p><strong>Zone:</strong> South</p>
+              <p><strong>Problem:</strong> Potholes Everywhere</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="features">
+        <div class="container">
+          <h2 class="section-title">Why CitiFix?</h2>
+          <div class="features-grid">
+            <div class="feature-card">
+              <div class="feature-icon">⚡</div>
+              <h3>Quick Reports</h3>
+              <p>Post issues with just a few clicks</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📍</div>
+              <h3>Location Based</h3>
+              <p>Find reports near your neighborhood</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">🤝</div>
+              <h3>Community Support</h3>
+              <p>Others can upvote and comment on your report</p>
+            </div>
+            <div class="feature-card">
+              <div class="feature-icon">📈</div>
+              <h3>Transparency</h3>
+              <p>Track issue progress step by step</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="faq-section">
+        <h2>❓ FAQs</h2>
+        <div class="faq-container">
+          <div class="faq">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              Do I need to sign up to report?
+            </button>
+            <div class="faq-answer">
+              No, you can submit anonymously. But signing in helps you track
+              updates.
+            </div>
+          </div>
+          <div class="faq">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              Can I upload 
+              s as well?
+            </button>
+            <div class="faq-answer">
+              Currently, only images (up to 3) are allowed. Video support is
+              coming soon.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="footer-container">
+          <div class="footer-logo">
+            <h2>CitiFix 🌆</h2>
+            <p>Your voice. Your city. Your power.</p>
+          </div>
+          <div class="footer-links">
+            <h4>Links</h4>
+            <ul>
+              <li><a href="#home">Home</a></li>
+              <li><a href="issue.html">Report</a></li>
+              <li><a href="user.html">Issues</a></li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </div>
+          <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <p>Email: <a href="mailto:citifix@help.com">citifix@help.com</a></p>
+      <p>GitHub: <a href="https://github.com/citifix" target="_blank" rel="noopener noreferrer">@citifix</a></p>
+    </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 CitiFix. Built with ❤️ for the community.</p>
+        </div>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

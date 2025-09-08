@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CitiFix-Login</title>
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+        body{
+           background:linear-gradient(135deg,#1e1e1e,#007590);
+           color:#f9f9f9;
+           font-family:'Segoe UI',sans-serif;
+           margin:0;
+           padding:0;
+           display:flex;
+           align-items:center;
+           justify-content:center;
+           height:100vh;
+        }
+        .login-header{
+            text-align:center;
+            margin-bottom:20px;
+        }
+        .login-header h2{
+            margin:0;
+            color:#afad4c;
+        }
+        label{
+            display:block;
+            margin-top:15px;
+            font-size:0.95rem;
+
+        }
+        input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background-color: #111;
+      color: #fff;
+      font-size: 1rem;
+    }
+    input:focus {
+      border-color: #afad4c;
+      outline: none;
+    }
+
+    .btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background:#afad4c ;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 1rem;
+    }
+
+    .btn:hover {
+      background:#afad4c ;
+    }
+
+    .extra {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+    }
+
+    .extra a {
+      color: #4fc3f7;
+      text-decoration: none;
+    }
+
+    .extra a:hover {
+      text-decoration: underline;
+    }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="login-header">
+      <h2>CitiFix Login</h2>
+      <p>Please enter your credentials</p>
+    </div>
+
+    <form id="loginForm">
+      <label>Email</label>
+      <input type="text" id="loginEmail" placeholder="Enter your email" required>
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" placeholder="Enter password" required>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div class="extra">
+      <p>Don't have an account? <a href="register.html">Register here</a></p>
+      <p><a href="index.html">⬅ Back to Home</a></p>
+    </div>
+    </div>
+    <script>
+        document.getElementById("loginForm").addEventListener("submit",function(e){
+            e.preventDefault();
+            const email=document.getElementById("loginEmail").value;
+            const password=document.getElementById("loginPassword").value;
+            const savedEmail=localStorage.getItem("userEmail");
+            const savedPassword=localStorage.getItem("userPassword");
+            if(email===savedEmail && password===savedPassword){
+                alert("Login Successful!");
+                window.location.href="user.html";
+
+            }else{
+                alert("Invalid email or password");
+            }
+        });
+    </script>
+</body>
+</html>
